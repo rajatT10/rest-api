@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: rest-api
+
+  security:
+    oauth2:
+      client:
+        registration:
+          auth0:
+            client-id: ${AUTH0_CLIENT_ID:your-client-id}
+            client-secret: ${AUTH0_CLIENT_SECRET:your-client-secret}
+            scope:
+              - openid
+              - profile
+              - email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+        provider:
+          auth0:
+            issuer-uri: https://YOUR_AUTH0_DOMAIN/
+
+server:
+  port: 3000
